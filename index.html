@@ -211,8 +211,8 @@ const CAMERAS=[
 {id:"Sananduva",nome:"Sananduva",desc:"ERS-126 km 78 - Sananduva - PHP",lat:-27.948,lng:-51.808}
 ];
 const EXTRA_CAMERAS=[
-{nome:"Praça das Etnias - Gramado",desc:"Av. Borges de Medeiros, 1848 - Centro, Gramado/RS",lat:-29.378,lng:-50.873,url:"https://camerasdaserra.com.br/cameras/39"},
-{nome:"Bondinhos Canela - Cascata do Caracol",desc:"Estrada da Ferradura, 699 - Caracol, Canela/RS",lat:-29.317,lng:-50.856,url:"https://camerasdaserra.com.br/cameras/123"},
+{nome:"Praça das Etnias - Gramado",desc:"Av. Borges de Medeiros, 1848 - Centro, Gramado/RS",lat:-29.378,lng:-50.873,url:"https://camerasdaserra.com.br/cameras/39",img:"https://files.rbt.psi.br/images/camerasdaserra/snapshots/65e8b2a600ef2003e4350bde/thumbnail.jpg"},
+{nome:"Bondinhos Canela - Cascata do Caracol",desc:"Estrada da Ferradura, 699 - Caracol, Canela/RS",lat:-29.317,lng:-50.856,url:"https://camerasdaserra.com.br/cameras/123",img:"https://files.rbt.psi.br/images/camerasdaserra/snapshots/69e77f3702cd1603e400e440/thumbnail.jpg"},
 {nome:"Aeroporto Salgado Filho - Porto Alegre",desc:"Av. Severo Dullius, 90010 - Anchieta, Porto Alegre/RS",lat:-29.994,lng:-51.171,url:"https://satmeteo.com/live-cams/br/sbpa-poa-live-cam-2-aeroporto-salgado-filho-de-porto-alegre-terminal-e-patio-ao-vivo-aviacao-978bc14f"}
 ];
 
@@ -452,7 +452,7 @@ for(const c of EXTRA_CAMERAS){
 const div=document.createElement("div");
 div.className="card";
 div.innerHTML=`
-<div style="height:220px;overflow:hidden;background:#000;position:relative"><iframe src="${c.url}" loading="lazy" style="width:100%;height:640px;border:0;background:#000;display:block;transform:translateY(-210px);pointer-events:none" allow="autoplay; fullscreen" title="${c.nome}"></iframe></div>
+${c.img?`<img class="extra-img" data-src="${c.img}" src="${c.img}?t=${Date.now()}" alt="${c.nome}">`:`<div style="height:220px;overflow:hidden;background:#000;position:relative"><iframe src="${c.url}" loading="lazy" style="width:100%;height:640px;border:0;background:#000;display:block;transform:translateY(-210px);pointer-events:none" allow="autoplay; fullscreen" title="${c.nome}"></iframe></div>`}
 <div class="info">
 <b>${c.nome}</b><br>
 <span style="font-size:.9rem;color:#c8d5c3">📍 ${c.desc}</span><br>
@@ -495,6 +495,7 @@ if(cameraInterval)clearInterval(cameraInterval);
 
 cameraInterval=setInterval(()=>{
 CAMERAS.forEach(c=>fetchOne(c.id));
+document.querySelectorAll(".extra-img").forEach(im=>{im.src=im.dataset.src+"?t="+Date.now();});
 if(currentFsId)fetchFullscreen();
 },3000);
 
