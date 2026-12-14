@@ -210,6 +210,11 @@ const CAMERAS=[
 {id:"Serafina_Correa",nome:"Serafina Corrêa",desc:"ERS-129 km 108 - Serafina Corrêa - PHP",lat:-28.711,lng:-51.934},
 {id:"Sananduva",nome:"Sananduva",desc:"ERS-126 km 78 - Sananduva - PHP",lat:-27.948,lng:-51.808}
 ];
+const EXTRA_CAMERAS=[
+{nome:"Praça das Etnias - Gramado",desc:"Av. Borges de Medeiros, 1848 - Centro, Gramado/RS",lat:-29.378,lng:-50.873,url:"https://camerasdaserra.com.br/cameras/39"},
+{nome:"Bondinhos Canela - Cascata do Caracol",desc:"Estrada da Ferradura, 699 - Caracol, Canela/RS",lat:-29.317,lng:-50.856,url:"https://camerasdaserra.com.br/cameras/123"},
+{nome:"Aeroporto Salgado Filho - Porto Alegre",desc:"Av. Severo Dullius, 90010 - Anchieta, Porto Alegre/RS",lat:-29.994,lng:-51.171,url:"https://satmeteo.com/live-cams/br/sbpa-poa-live-cam-2-aeroporto-salgado-filho-de-porto-alegre-terminal-e-patio-ao-vivo-aviacao-978bc14f"}
+];
 
 function setMessage(el,msg){
 el.textContent=msg;
@@ -404,6 +409,11 @@ openFullscreen(c.id,c.nome);
 }
 });
 });
+EXTRA_CAMERAS.forEach(c=>{
+const icon=L.divIcon({html:`<div class="rs-pin">📷 ${c.nome}</div>`,className:''});
+const marker=L.marker([c.lat,c.lng],{icon}).addTo(map);
+marker.bindPopup(`<div style="font-family:Arial"><b>${c.nome}</b><br><small>${c.desc}</small><br><a href="${c.url}" target="_blank" rel="noopener" style="color:#009739;font-weight:bold">▶ Assistir ao vivo</a></div>`);
+});
 }
 
 async function loadCamerasSecure(){
@@ -435,6 +445,20 @@ div.innerHTML=`
 </div>
 `;
 
+grid.appendChild(div);
+}
+
+for(const c of EXTRA_CAMERAS){
+const div=document.createElement("div");
+div.className="card";
+div.innerHTML=`
+<iframe src="${c.url}" loading="lazy" style="width:100%;height:220px;border:0;background:#000;display:block" allow="autoplay; fullscreen" title="${c.nome}"></iframe>
+<div class="info">
+<b>${c.nome}</b><br>
+<span style="font-size:.9rem;color:#c8d5c3">📍 ${c.desc}</span><br>
+<span class="badge">🔴 AO VIVO 24H</span><br>
+<a href="${c.url}" target="_blank" rel="noopener" style="color:#FFCC29;font-weight:bold">Abrir transmissão ⛶</a>
+</div>`;
 grid.appendChild(div);
 }
 
