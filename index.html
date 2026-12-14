@@ -125,20 +125,13 @@ Entre ou crie conta para liberar as 13 câmeras.
 <div class="price">R$ 19,90</div>
 <p>Acesso por 30 dias - Renova todo mês</p>
 
-<button id="createPix" class="btn btn-gold" style="margin-top:14px">
-Gerar Pix - R$19,90/mês
-</button>
+<a id="whatsappPayment" class="btn btn-gold" style="margin-top:14px;display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/5549965300625?text=Ol%C3%A1!%20Quero%20assinar%20o%20C%C3%A2meras%20RS%20por%20R%24%2019%2C90%2Fm%C3%AAs.%20Pode%20me%20passar%20o%20Pix%20para%20pagamento%3F">
+💬 Assinar pelo WhatsApp - R$19,90/mês
+</a>
+<p style="margin-top:10px">Pagamento manual pelo WhatsApp. Após o pagamento, envie o comprovante para liberarmos seu acesso por 30 dias.</p>
 
 <div id="paymentMessage" style="margin-top:10px"></div>
 
-<div id="pixArea" class="pix-box hidden">
-<h3>Pagamento via Pix</h3>
-<img id="pixImage" style="width:220px;margin:10px auto;display:block" class="hidden">
-<textarea id="pixCode" readonly></textarea>
-<button id="copyPix" class="btn btn-gold" style="margin-top:8px">Copiar código Pix</button>
-<button id="checkPayment" class="btn btn-gold" style="margin-top:8px">Já paguei — verificar acesso</button>
-<a id="ticketLink" class="hidden" target="_blank" style="display:block;text-align:center;margin-top:8px;color:#0a7a2e">Abrir pagamento</a>
-</div>
 </div>
 <div id="accessMessage" style="text-align:center;margin-top:12px"></div>
 </section>
@@ -600,7 +593,7 @@ $("acesso").classList.remove("hidden");
 
 if(cameraInterval)clearInterval(cameraInterval);
 
-setMessage($("accessMessage"),"Conta autenticada, mas sem pagamento ativo de R$19,90. Gere o Pix abaixo.");
+setMessage($("accessMessage"),"Conta autenticada, mas sem pagamento ativo de R$19,90. Chame no WhatsApp abaixo para assinar.");
 }
 
 }catch(e){
@@ -608,65 +601,6 @@ $("acesso").classList.remove("hidden");
 setMessage($("accessMessage"),"Erro ao verificar: "+e.message);
 }
 }
-
-// --- PAGAMENTO PIX ---
-$("createPix").onclick=async()=>{
-setMessage($("paymentMessage"),"Gerando Pix R$19,90...");
-
-try{
-const session=await getSession();
-
-if(!session)throw new Error("Entre novamente");
-
-const r=await fetch("/api/create-payment",{
-method:"POST",
-headers:{
-Authorization:"Bearer "+session.access_token,
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-user_id:session.user.id,
-email:session.user.email,
-amount:19.9
-})
-});
-
-const j=await r.json();
-
-if(!r.ok)throw new Error(j.error||"Erro ao gerar Pix");
-
-$("pixArea").classList.remove("hidden");
-
-if(j.qr_code_base64){
-$("pixImage").src=j.qr_code_base64.startsWith("data:")
-?j.qr_code_base64
-:"data:image/png;base64,"+j.qr_code_base64;
-
-$("pixImage").classList.remove("hidden");
-}
-
-$("pixCode").value=j.qr_code||"";
-
-if(j.ticket_url){
-$("ticketLink").href=j.ticket_url;
-$("ticketLink").classList.remove("hidden");
-}
-
-setMessage($("paymentMessage"),"Pix de R$19,90 gerado. Valido por 30 dias após pagar.");
-
-}catch(e){
-setMessage($("paymentMessage"),e.message);
-}
-};
-
-$("copyPix").onclick=async()=>{
-try{
-await navigator.clipboard.writeText($("pixCode").value);
-setMessage($("paymentMessage"),"Código copiado!");
-}catch{}
-};
-
-$("checkPayment").onclick=refreshAccessStatus;
 
 $("refreshCameras").onclick=loadCamerasSecure;
 
