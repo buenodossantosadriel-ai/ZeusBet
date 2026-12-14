@@ -430,7 +430,7 @@ div.innerHTML=`
 <div class="info">
 <b>${c.nome}</b><br>
 <span style="font-size:.9rem;color:#c8d5c3">${c.desc}</span><br>
-<span class="badge">🔴 AO VIVO 24H</span><br>
+<span class="badge" id="badge-${c.id}">🔴 AO VIVO 24H</span><br>
 <small style="color:#FFCC29">Clique para tela cheia ⛶</small>
 </div>
 `;
@@ -454,10 +454,14 @@ const img=document.getElementById(`img-${camId}`);
 if(img){
 if(img.src.startsWith("blob:"))URL.revokeObjectURL(img.src);
 img.src=url;
+const badge=document.getElementById(`badge-${camId}`);
+if(badge){badge.textContent="🔴 AO VIVO 24H";badge.style.background="";}
 }
 
 }catch(e){
 console.log("erro cam",camId,e.message);
+const badge=document.getElementById(`badge-${camId}`);
+if(badge){badge.textContent="⚠️ TEMPORARIAMENTE FORA DO AR";badge.style.background="#7f1d1d";}
 }
 }
 
