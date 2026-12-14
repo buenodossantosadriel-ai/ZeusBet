@@ -81,6 +81,7 @@ Teste todas as câmeras sem pagar nada. Sem cartão.
 <button class="btn btn-gold" onclick="document.getElementById('conta').scrollIntoView({behavior:'smooth'})" style="max-width:280px">
 Liberar acesso R$19,90/mês ⚡
 </button>
+<button id="logoutTopBtn" class="btn btn-outline hidden" style="max-width:280px;margin-top:10px">🚪 Sair da conta</button>
 </div>
 </section>
 
@@ -555,6 +556,7 @@ return;
 }
 
 currentUser=session.user;
+$("logoutTopBtn").classList.remove("hidden");
 
 $("conta").classList.add("hidden");
 $("acesso").classList.add("hidden");
@@ -603,6 +605,11 @@ setMessage($("accessMessage"),"Erro ao verificar: "+e.message);
 }
 
 $("refreshCameras").onclick=loadCamerasSecure;
+
+$("logoutTopBtn").onclick=async()=>{
+await supabaseClient.auth.signOut();
+location.reload();
+};
 
 $("logoutBtn").onclick=async()=>{
 await supabaseClient.auth.signOut();
